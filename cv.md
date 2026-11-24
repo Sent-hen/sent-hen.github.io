@@ -23,9 +23,9 @@ additional: [metal-to-pod, personal-vpn, cs2-tradeup-analysis, personal-website,
 <h2 class="cv-section">Skills</h2>
 
 <div class="entry-desc">
-  <p><span class="muted">Languages</span> &nbsp;Python, JavaScript, Go, C/C++, SQL, Bash, HTML, CSS, LaTeX</p>
+  <p><span class="muted">Languages</span> &nbsp;Python, TypeScript, Go, C/C++, SQL, Bash, HTML, CSS, LaTeX</p>
   <p><span class="muted">Frameworks</span> &nbsp;PyTorch, FastAPI, LangChain, OpenCV, pandas, NumPy, SciPy, XGBoost, Gradio, NetworkX, pytest, Jekyll</p>
-  <p><span class="muted">Tools</span> &nbsp;Linux (Debian), Git, Docker, Kubernetes, Terraform, PostgreSQL, Pinecone, CI/CD, Autodesk Fusion, Jenkins, Prometheus, AWS, GitHub Actions, WireGuard, nftables, pfSense, Snort, Nessus, Wireshark</p>
+  <p><span class="muted">Tools</span> &nbsp;Linux, Git, Docker, Kubernetes, Terraform, PostgreSQL, Pinecone, CI/CD, Autodesk Fusion, Jenkins, Prometheus, AWS, GitHub Actions, WireGuard, nftables, pfSense, Snort, Nessus, Wireshark</p>
 </div>
 
 <h2 class="cv-section">Organizations</h2>
