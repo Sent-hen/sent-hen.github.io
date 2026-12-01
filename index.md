@@ -15,7 +15,7 @@ description: "About Senthen Velmurugan"
   <canvas class="dot-coin" role="img" aria-label="A coin with a dot on one face, spinning faster until the dot seems always there"></canvas>
   <script src="{{ '/assets/js/dot-coin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <time class="clock" data-zone="UTC"></time>
-  <canvas class="helix" role="img" aria-label="Two springs, one above the other, each two mirrored double helixes whose points touch; pressed in, they become two magnets with iron filings along their field, pulling on one cycle and pushing on the next"></canvas>
+  <canvas class="helix" role="img" aria-label="Two springs, one above the other, each two mirrored double helixes whose points touch; pressed in, they become two magnets with iron filings along their field, the tile's two halves counting 00, 01, 10, 11 a cycle at a time, a 0 half green with its magnet the right way up, a 1 half red with its magnet turned over, so they pull, push, push, pull"></canvas>
   <script src="{{ '/assets/js/helix.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <time class="clock clock-below" data-zone="TAI"></time>
   <p class="tile-caption">Time</p>
