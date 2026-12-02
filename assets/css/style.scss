@@ -166,11 +166,18 @@ body::after { top: 18px; right: 18px; width: 45px; height: 13px; -webkit-mask: u
 .cake-art .tira-face { fill: var(--cake-bg); stroke: none; }   /* hides the back of the plate behind the slice */
 .cake-rain { display: block; }   /* sized in px by assets/js/cake.js, so it stays sharp */
 
-model-viewer.lion { display: block; width: 160px; height: 160px; background: var(--bg); border: 1px dotted var(--tx-2); --poster-color: transparent; touch-action: none; cursor: grab; }   /* assets/js/lion.js */
+/* The Lion Capital, under Retired circa 2000: square, as wide as Sisyphus's hill above. assets/js/lion.js */
+.lion-fig { margin: 1.4em 0 0; }
+model-viewer.lion { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--bg); border: 1px dotted var(--tx-2); --poster-color: transparent; cursor: pointer; }
+model-viewer.lion.full { touch-action: none; cursor: grab; }   /* the full scan: drag to turn, scroll or pinch to zoom */
+.lion-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 0.7em; letter-spacing: 0.04em; color: var(--tx-3); pointer-events: none; }
+model-viewer.lion.full .lion-hint { display: none; }
+.lion-fig .tile-caption { margin-top: 0.4em; }
 .helix {   /* drawn by assets/js/helix.js: three tiles tall, dotted lines across at 1/4 and 3/4, where each spring's points meet, dashed across the middle */
   display: block; width: 160px; height: 480px; border: 1px dotted var(--tx-2); color: var(--tx);
   background: var(--bg);   /* helix.js paints each half's own sheet and lines over this */
 }
+.fractal { display: block; width: 160px; height: 160px; background: var(--bg); border: 1px dotted var(--tx-2); color: var(--tx); }   /* drawn by assets/js/fractal.js */
 .dot-coin { display: block; width: 160px; height: 160px; background: var(--bg); border: 1px dotted var(--tx-2); color: var(--tx); }   /* drawn by assets/js/dot-coin.js */
 
 .clock { display: block; width: 100%; white-space: nowrap; margin-bottom: -8px; text-align: center; font-size: 0.72em; color: var(--tx-2); font-variant-numeric: tabular-nums; }
@@ -203,7 +210,7 @@ model-viewer.lion { display: block; width: 160px; height: 160px; background: var
 .name-rows span { display: block; }
 .iam-list { list-style: none; margin: 0 0 1em; padding: 0 0 0 1.2em; }
 .iam-list li { margin: 0; white-space: nowrap; }
-.blank-box {   /* an empty dotted box: under Mastering… it only lights up; on Stuff, More opens the rest */
+.blank-box {   /* an empty dotted box: under Learning… it only lights up; on Stuff, More opens the rest */
   display: inline-block;
   min-width: 4em;
   padding: 0 0.4em;
@@ -307,7 +314,7 @@ model-viewer.lion { display: block; width: 160px; height: 160px; background: var
 }
 .now-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1em; margin: 0 0 1.2em; }
 .now-slash { color: var(--tx-3); }
-/* An unmarked link, looking like plain text: the & under I love… (to /stuff/) and the Lion Capital caption */
+/* An unmarked link, looking like plain text: the & under I love… (to /stuff/) */
 .quiet-link { display: inline-flex; flex-direction: column; align-items: flex-start; color: inherit; text-decoration: none; }
 /* Whole blocks per theme */
 .only-red, :root[data-theme="dark"] .only-green { display: none; }
@@ -354,7 +361,7 @@ model-viewer.lion { display: block; width: 160px; height: 160px; background: var
   .intro { gap: 14px; }
   .intro-side { width: 96px; }
   .intro-text { padding-left: 14px; }
-  .dot-coin, .cake, model-viewer.lion { width: 96px; height: 96px; }
+  .dot-coin, .cake, .fractal { width: 96px; height: 96px; }
   .helix { width: 96px; height: 288px; }
   .clock { font-size: 0.55em; white-space: normal; }   /* the date, then the time and zone, in the 96px column */
   .tile-caption { font-size: 0.6em; }

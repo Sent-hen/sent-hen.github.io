@@ -12,17 +12,14 @@ description: "A few of my favo(u)rite things, by Senthen Velmurugan."
 
 <hr>
 
-<!-- Favorite actions, in this order: headed Action, the same as Data below. One <ul> per group. -->
-<h2 class="group-label">Action</h2>
+<!-- Favorite actions, in this order: headed Actions, the same as Data = Stuff below. One <ul> per group. -->
+<h2 class="group-label">Actions</h2>
 <section class="showcase">
   <ul class="iam-list">
     <li>Illusions &amp; Tea</li>
   </ul>
   <ul class="iam-list">
-    <li>Woodworking &amp; Piano</li>
-  </ul>
-  <ul class="iam-list">
-    <li>Strength Training</li>
+    <li>Woodworking &amp; Storytelling</li>
   </ul>
   <ul class="iam-list">
     <li>Cooking &amp; Eating</li>
@@ -33,7 +30,7 @@ description: "A few of my favo(u)rite things, by Senthen Velmurugan."
 
 {% comment %} Categories and their items live in _data/stuff.yml. A text category is lines of title · creator · year; the rest
    show their first 4 posters here, then a MORE box to /stuff/more/, which has the rest. {% endcomment %}
-<h2 class="group-label">Data</h2>
+<h2 class="group-label">Data = Stuff</h2>
 
 {% for c in site.data.stuff %}
 <section class="showcase" id="{{ c.label | slugify }}">

@@ -25,10 +25,9 @@ description: "About Senthen Velmurugan"
   </figure>
   <p class="tile-caption tile-serif">Tiramisù</p>
   <script src="{{ '/assets/js/cake.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  <model-viewer class="lion" src="{{ '/assets/models/lion-capital.glb' | relative_url }}" alt="The Lion Capital of Ashoka, a 3D scan, turning; drag it to spin it any way"
-    camera-orbit="0deg 90deg 115%" min-camera-orbit="auto auto 0%" max-camera-orbit="auto auto 400%" interaction-prompt="none" shadow-intensity="0" loading="lazy"></model-viewer>
-  <p class="tile-caption tile-serif"><a class="quiet-link" href="https://poly.cam/explore/capture/50D2865D-9569-4280-B91D-70D927985F72/Lion+Capital+of+Ashoka" title="3D scan by uttamg911 on Polycam">Lion Capital</a></p>
-  <script src="{{ '/assets/js/lion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <canvas class="fractal" role="img" aria-label="The Sierpinski triangle drawn as a tree of forks, three arms at each, folding up into a fractal tree that grows into three dimensions and turns, green at the trunk and red at the tips, then folds back into the triangle"></canvas>
+  <p class="tile-caption">Sierpiński</p>
+  <script src="{{ '/assets/js/fractal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </div>
   <div class="intro-text">
   <p class="infinity-arrow" aria-label="From zero to one"><canvas class="ripples" data-view="top"></canvas></p>
@@ -46,10 +45,10 @@ description: "About Senthen Velmurugan"
     <section>
       <p class="label">Who am I</p>
       <p>Someone who uses technology to improve locally <s>and globally</s> the <a href="{{ '/quality-of-life/' | relative_url }}">Quality of Life</a>.</p>
-      <p class="iam">Mastering&hellip;</p>
+      <p class="iam">Learning&hellip;</p>
       <ul class="iam-list">
         <li>Systems Engineering &amp; Cybernetics</li>
-        <li>Linguistics</li>
+        <li>Linguistics &amp; Mathematics</li>
         <li><span class="blank-box" tabindex="0" aria-label="A blank"></span></li>   {% comment %} lights up, leads nowhere {% endcomment %}
       </ul>
       <p class="iam">I love&hellip;</p>
@@ -63,5 +62,15 @@ description: "About Senthen Velmurugan"
   </div>
   <p class="small open-to">Open to tech roles · Texas preferred, open to relocation anywhere in the US</p>
   <p class="muted small retired">Retired circa 2000</p>
+  {% comment %} The Lion Capital: a light model (lion-capital-lite.glb, about 0.5 MB) that turns on its own; a click or tap
+     loads the full scan (lion-capital.glb, about 9.1 MB), which can be dragged and zoomed. See lion.js. {% endcomment %}
+  <figure class="lion-fig">
+  <model-viewer class="lion" src="{{ '/assets/models/lion-capital-lite.glb' | relative_url }}" data-full="{{ '/assets/models/lion-capital.glb' | relative_url }}" alt="The Lion Capital of Ashoka, a 3D scan, turning; click or tap it to load the full scan, then drag it to spin it any way"
+    camera-orbit="0deg 90deg 115%" min-camera-orbit="auto auto 0%" max-camera-orbit="auto auto 400%" interaction-prompt="none" shadow-intensity="0" loading="lazy">
+    <span class="lion-hint">Click for the full scan · 9 MB</span>
+  </model-viewer>
+  <figcaption class="tile-caption tile-serif">Lion Capital</figcaption>
+  </figure>
+  <script src="{{ '/assets/js/lion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </div>
 </div>

@@ -1,5 +1,8 @@
-// The Lion Capital of Ashoka: a 3D scan (uttamg911, Polycam) in Google's <model-viewer>, which loads only as the tile
-// nears the screen. Drag it any way, about any axis (a virtual trackball: drag across the middle to tip and turn it,
+// The Lion Capital of Ashoka: a purchased 3D scan, in Google's <model-viewer>, which loads only as the tile
+// nears the screen. First a light model (lion-capital-lite.glb, about 0.5 MB, made by _tools/lion-lite.py; thinning it leaves small gaps
+// in its surface, which show through on both themes), which only
+// turns slowly on its own; a click or tap loads the full scan (lion-capital.glb, about 9 MB) in its place, carrying on
+// from where it was, and only then can it be played with. Drag it any way, about any axis (a virtual trackball: drag across the middle to tip and turn it,
 // round the rim to roll it); let go and it keeps the spin you gave it. Scroll or pinch to zoom.
 // Friction eases that spin back to the base state, a slow turn about the upright axis, and gravity stands it back up:
 // on green the base turn runs right to left, on red left to right.
@@ -12,6 +15,13 @@
   var FRICTION = 1.2;              // how fast a spin eases back to the base (per second)
   var GRAVITY = 6;                 // how hard it is stood back up (per second squared)
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var full = false;   // the full scan is in, and can be played with
+  function loadFull() {
+    if (full) return;
+    full = true;
+    mv.classList.add('full');
+    mv.setAttribute('src', mv.getAttribute('data-full'));
+  }
 
   // Rotation as a quaternion [x, y, z, w]; spin as an angular velocity [x, y, z] in radians per second, in view space
   // (x right, y up, z toward us), which is the world here: the camera stays put in front.
@@ -56,11 +66,14 @@
   }
   function spread() { var k = Object.keys(pts); return Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y); }
   mv.addEventListener('wheel', function (e) {
+    if (!full) return;   // the light model leaves the page's scrolling alone
     e.preventDefault();   // zoom the model, not the page, while over it
     setZoom(zoom * Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0015)));
   }, { passive: false });
 
+  mv.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadFull(); } });
   mv.addEventListener('pointerdown', function (e) {
+    if (!full) { loadFull(); return; }   // the first click or tap brings in the full scan
     pts[e.pointerId] = { x: e.clientX, y: e.clientY };
     try { mv.setPointerCapture(e.pointerId); } catch (x) {}
     if (Object.keys(pts).length === 2) { held = null; pinch = spread(); return; }   // two fingers: pinch, not turn
