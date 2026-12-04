@@ -28,6 +28,14 @@
   var GRAINS = 2200;    // iron filings on the field lines
   var CARPET = 1800;    // more strewn over the tile, fainter, like the carpet of filings round a magnet
   var FILING = 1.7;     // half a filing's length, in CSS pixels
+  var SAND = 3000;      // grains of sand, mixed in with the filings
+  var STAY = 0.25;      // the share of them that keep pouring straight down, whatever the springs do
+  var RINGS = 5;        // circles of sand round each magnet
+  var GRAIN = 0.7;      // half a grain's width, in CSS pixels
+  // Each circle's radius, as a share of the tile's width: 0.18, 0.36, ... 0.9, evenly apart, so the five read clearly;
+  // the outer ones run off the sides of the tile, and only their arcs above and below show.
+  var RING_LEN = [], RING_SUM = 0;
+  for (var ri = 0; ri < RINGS; ri++) { RING_LEN.push(0.18 * (ri + 1)); RING_SUM += 0.18 * (ri + 1); }
   var STEP = 1.5;       // CSS pixels between the points of a traced field line
   var FADE = 0.6;       // seconds the filings in the field take to fade out before it turns over, and back in after
   var POUR = 4.5;       // seconds for a grain to fall from the top to the bottom, or to flow once along its field line
@@ -288,6 +296,50 @@
         ctx.stroke();
       });
     });
+
+    // The sand, mixed in with the filings: round grains, not slivers, untouched by the field. Most of it pours down the
+    // line from the top to the bottom, a little wider than the filings. As the springs are pressed in, the grains that
+    // belong to a ring leave the line and swing out round their magnet, the curve opening as they go, into five circles
+    // round each magnet, the inner circles first, drifting slowly round; the rest keep pouring straight down. Let go,
+    // they swing back into the line.
+    var sand = [[], []];   // for each half, by faintness
+    for (var n1 = 0; n1 < BATCHES; n1++) { sand[0].push([]); sand[1].push([]); }
+    for (var q = 0; q < SAND; q++) {
+      var h1 = Math.sin(q * 91.17) * 43758.5453; h1 -= Math.floor(h1);
+      var h2 = Math.sin(q * 27.31 + 4.1) * 24634.6345; h2 -= Math.floor(h2);
+      var h3 = Math.sin(q * 63.71 + 1.3) * 12345.6789; h3 -= Math.floor(h3);
+      var uq = (t / (POUR * 0.8) + q / SAND) % 1;
+      var sx = cx + (h3 - 0.5) * 3, sy = (h - 2) * uq + 1;                    // on the line, falling
+      var edge = Math.min(1, uq * 10, (1 - uq) * 10), x1 = sx, y1 = sy, a1 = edge;
+      if (h1 >= STAY) {
+        // which circle, 0 the innermost: as many grains to a circle as it is long, so every circle is as thick
+        var f1 = (h1 - STAY) / (1 - STAY) * RING_SUM, ring = 0;
+        while (ring < RINGS - 1 && f1 > RING_LEN[ring]) { f1 -= RING_LEN[ring]; ring++; }
+        var mag = h2 < 0.5 ? 0 : 1, my = (2 * mag + 1) * h / 4;              // round which magnet
+        var e1 = Math.max(0, Math.min(1, (pull - ring * 0.1) / 0.5));
+        e1 = e1 * e1 * (3 - 2 * e1);
+        if (e1 > 0) {
+          var dy0 = sy - my, r0 = Math.abs(dy0), a0 = dy0 < 0 ? -Math.PI / 2 : Math.PI / 2;
+          var aim = h3 * 2 * Math.PI + t * 0.15 * (ring % 2 ? 1 : -1);        // where on its circle, drifting round
+          var turnBy = ((aim - a0) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;   // the short way round
+          var ang = a0 + turnBy * e1, rad = r0 + (w * RING_LEN[ring] - r0) * e1;
+          x1 = cx + rad * Math.cos(ang); y1 = my + rad * Math.sin(ang);
+          a1 = e1 * settle + (1 - e1) * edge;
+        }
+      }
+      if (a1 < 0.5 / BATCHES) continue;
+      sand[y1 < h / 2 ? 0 : 1][Math.min(BATCHES - 1, Math.round((1 - a1) * BATCHES))].push(x1, y1);
+    }
+    sand.forEach(function (half, m) {
+      ctx.fillStyle = INK[m];
+      half.forEach(function (list, n) {
+        if (!list.length) return;
+        ctx.globalAlpha = (1 - n / BATCHES) * L;
+        ctx.beginPath();
+        for (var i = 0; i < list.length; i += 2) ctx.rect(list[i] - GRAIN, list[i + 1] - GRAIN, 2 * GRAIN, 2 * GRAIN);
+        ctx.fill();
+      });
+    });
     ctx.globalAlpha = 1;
   }
 
@@ -296,7 +348,7 @@
   var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function frame(now) {
     if (!running) return;
-    draw(now / 1000);
+    draw((window.pageTime ? pageTime.now(now) : now) / 1000);   // the page's clock, which can stand still
     requestAnimationFrame(frame);
   }
   function apply() {

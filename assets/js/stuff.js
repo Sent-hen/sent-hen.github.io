@@ -27,6 +27,7 @@
     }
     setTimeout(function () {
       setInterval(function () {
+        if (window.pageTime && pageTime.stopped()) return;   // time stands still
         if (root.classList.contains('still')) { if (at) show(0); }
         else if (!reading()) show((at + 1) % imgs.length);
       }, 6000);

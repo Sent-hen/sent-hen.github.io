@@ -110,6 +110,8 @@ code {
 .theme-toggle.turning { transition: transform 0.25s ease, background-color 0.25s ease; }
 .theme-toggle:hover { opacity: 0.8; }
 .theme-toggle[aria-checked="true"] { background: var(--tx); }
+/* The fifth of Pac-Man's places: time stands still, and he shuts his mouth, a circle. */
+:root.stopped .theme-toggle { -webkit-mask: none; mask: none; }
 
 /* Footer, and the small grids of squares in the page's corners: SVG masks filled with the muted text color */
 .site-footer { position: relative; padding-top: 20px; padding-bottom: 60px; color: var(--tx-2); }

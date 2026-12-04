@@ -135,7 +135,7 @@
   var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function frame(now) {
     if (!running) return;
-    draw(now / 1000);
+    draw((window.pageTime ? pageTime.now(now) : now) / 1000);   // the page's clock, which can stand still
     requestAnimationFrame(frame);
   }
   function apply() {

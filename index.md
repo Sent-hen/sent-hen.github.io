@@ -44,6 +44,7 @@ description: "About Senthen Velmurugan"
     </section>
     <section>
       <p class="label">Who am I</p>
+      <p>A scientist</p>
       <p>Someone who uses technology to improve locally <s>and globally</s> the <a href="{{ '/quality-of-life/' | relative_url }}">Quality of Life</a>.</p>
       <p class="iam">Learning&hellip;</p>
       <ul class="iam-list">

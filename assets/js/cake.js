@@ -80,6 +80,7 @@
   var running = false, last = 0;
   function frame(t) {
     if (!running) return;
+    if (window.pageTime) t = pageTime.now(t);   // the page's clock: no rain falls while time stands still
     var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
     last = t;
     ctx.fillStyle = BG;

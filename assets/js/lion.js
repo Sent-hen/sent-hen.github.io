@@ -116,6 +116,7 @@
 
   var then = 0;
   function frame(now) {
+    if (window.pageTime) now = pageTime.now(now);   // the page's clock: it holds still while time stands still
     var dt = then ? Math.min(0.05, (now - then) / 1000) : 0;
     then = now;
     if (!held && dt) {
