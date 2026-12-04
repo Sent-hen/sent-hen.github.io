@@ -14,8 +14,17 @@
     var btn = document.getElementById('theme-toggle');
     function isDark() { return root.getAttribute('data-theme') === 'dark'; }
     function sync() { btn.setAttribute('aria-checked', isDark() ? 'true' : 'false'); }
+    // Pac-Man turns a quarter turn clockwise each click, always clockwise, counting on so he never spins back: up, right
+    // (green), down, left (red), up again. So the theme changes every other click, as he passes from right to down and
+    // from left to up.
+    var turns = parseInt(root.style.getPropertyValue('--pac'), 10) || 0;
+    requestAnimationFrame(function () { btn.classList.add('turning'); });   // no turn on load, only on clicks
     btn.addEventListener('click', function () {
-      var next = isDark() ? 'light' : 'dark';
+      turns += 1;
+      root.style.setProperty('--pac', turns);
+      var dir = turns % 4, next = dir >= 2 ? 'dark' : 'light';
+      try { localStorage.setItem('pac-dir', String(dir)); } catch (e) {}
+      if (next === (isDark() ? 'dark' : 'light')) return;
       root.setAttribute('data-theme', next);
       // red is still; green moves, unless a reduced-motion setting asks for still
       var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

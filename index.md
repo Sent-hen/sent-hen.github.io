@@ -54,7 +54,7 @@ description: "About Senthen Velmurugan"
       <p class="iam">I love&hellip;</p>
       <ul class="iam-list">
         <li>good food</li>
-        <li>great conversations</li>
+        <li>great dialogue</li>
         <li><a href="{{ '/stuff/' | relative_url }}" class="quiet-link" title="A few of my favo(u)rite things">&amp;</a></li>
         <li>well crafted products and services</li>
       </ul>

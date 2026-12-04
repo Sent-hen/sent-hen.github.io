@@ -91,32 +91,25 @@ code {
 .nav-links a[aria-current="page"] { color: var(--tx); }
 
 
-/* one square holding one arrow, like a stock index: a green up arrow, or a red down arrow; it flips in place */
+/* Pac-Man: a disc with a quarter wedge, his mouth, open to its middle, and the mouth, the negative space, is the arrow,
+   like a stock index (up when his mouth is open at the bottom). He faces up, right, down or left (--pac, quarter turns clockwise from up, set in head.html and counted on
+   in footer.html), and turns only clockwise, a quarter turn a click. Up and right he is green; down and left, red. */
 .theme-toggle {
-  position: relative;
   flex-shrink: 0;
   width: 20px;
   height: 20px;
   padding: 0;
   border: none;
-  border-radius: 3px;
-  background: var(--ui-2);
-  cursor: pointer;
-}
-.theme-toggle:hover { background: var(--ui-3); }
-.theme-toggle::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
+  border-radius: 50%;
   background: var(--green);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L22.5 20.5H1.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L22.5 20.5H1.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: pointer;
+  transform: rotate(calc(var(--pac, 0) * 90deg));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12L20.49 20.49A12 12 0 1 0 3.51 20.49Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12L20.49 20.49A12 12 0 1 0 3.51 20.49Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.theme-toggle[aria-checked="true"]::after {
-  background: var(--tx);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 3.5H22.5L12 21Z'/%3E%3C/svg%3E");
-          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 3.5H22.5L12 21Z'/%3E%3C/svg%3E");
-}
+.theme-toggle.turning { transition: transform 0.25s ease, background-color 0.25s ease; }
+.theme-toggle:hover { opacity: 0.8; }
+.theme-toggle[aria-checked="true"] { background: var(--tx); }
 
 /* Footer, and the small grids of squares in the page's corners: SVG masks filled with the muted text color */
 .site-footer { position: relative; padding-top: 20px; padding-bottom: 60px; color: var(--tx-2); }

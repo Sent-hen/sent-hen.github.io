@@ -30,7 +30,7 @@ The rules for the site, then what each page is and where it lives. A static Jeky
 
 ### Look
 
-- Two themes, both muted, never bright or cheery: green by default for everyone, red from the switch. Green is open ended and wishy-washy; red and black is deterministic, as far as I know how to make it. The switch is one square whose arrow flips, like a stock index.
+- Two themes, both muted, never bright or cheery: green by default for everyone, red from the switch. Green is open ended and wishy-washy; red and black is deterministic, as far as I know how to make it. The switch is Pac-Man: a disc with a quarter wedge, his mouth, open to its middle, and the mouth, the negative space, is the arrow, like a stock index (pointing up when his mouth is open at the bottom). He faces one of four ways and turns only clockwise, a quarter turn a click: up, right, down, left, and up again. Up and right he is green and the page is green; down and left he is red and the page is red, so the theme changes every other click. Which way he faces is remembered with the theme (`pac-dir` beside `theme-choice` in `localStorage`).
 - Green is a drafting sheet: cream line art (`#ECE9DC`) on forest green (`#2B5A45`), with the in-between roles as the cream laid over the green. Red is exact Flexoki values (see [Flexoki palette](#flexoki-palette)). Both use the same roles.
 - No project stands out from another: the same colors and styles for all of them, with no highlights.
 - A drafting sheet: line art in the text color on the page color, tiles framed in dots, dotted rules, dashed column dividers, small grids of squares in the corners. No arrows after labels.
@@ -78,7 +78,7 @@ The layout is `_layouts/default.html`: `_includes/head.html`, `_includes/nav.htm
 | Ripple, side view | The same ball and ripples edge-on, as a wave on a line, with a crest wherever a ring is | `assets/js/ripples.js` |
 | Who I am | My name in Tamil, then English | `index.md` |
 | Retired | "Retired circa 2000", the last line of the page, under Open to tech roles | `index.md` |
-| Who am I | First, under the heading, "Someone who uses technology to improve locally ~~and globally~~ (struck through) the Quality of Life." (linked); then Learning… Systems Engineering & Cybernetics, Linguistics & Mathematics, and an empty dotted box that lights up on hover or focus but leads nowhere; then what I love (good food, great conversations, &, well crafted products and services; the & is a link, unmarked, to A few of my favo(u)rite things) | `index.md` |
+| Who am I | First, under the heading, "Someone who uses technology to improve locally ~~and globally~~ (struck through) the Quality of Life." (linked); then Learning… Systems Engineering & Cybernetics, Linguistics & Mathematics, and an empty dotted box that lights up on hover or focus but leads nowhere; then what I love (good food, great dialogue, &, well crafted products and services; the & is a link, unmarked, to A few of my favo(u)rite things) | `index.md` |
 
 To change the rain, edit `CELL` (digit size) and `SPEED` (rows per second) in `cake.js`. The files keep the old "cake" names.
 

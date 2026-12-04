@@ -7,9 +7,13 @@
 
   <script>
     // Green (light) unless red was chosen; red, or a reduced-motion setting, adds `still`. footer.html keeps it in step.
+    // The switch's Pac-Man faces one of four ways, a quarter turn clockwise from up each: up and right are green, down
+    // and left red. Which way he faces is remembered too, and set here so he is the right way round before the page paints.
     (function () {
-      var root = document.documentElement, t;
-      try { t = localStorage.getItem('theme-choice'); } catch (e) {}
+      var root = document.documentElement, t, d;
+      try { t = localStorage.getItem('theme-choice'); d = parseInt(localStorage.getItem('pac-dir'), 10); } catch (e) {}
+      if (!(d >= 0 && d <= 3) || (d >= 2) !== (t === 'dark')) d = t === 'dark' ? 2 : 0;   // up for green, down for red
+      root.style.setProperty('--pac', d);
       root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
       if (t === 'dark' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) root.classList.add('still');
     })();
