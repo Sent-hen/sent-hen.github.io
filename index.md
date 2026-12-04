@@ -44,8 +44,8 @@ description: "About Senthen Velmurugan"
     </section>
     <section>
       <p class="label">Who am I</p>
-      <p>A scientist</p>
-      <p>Someone who uses technology to improve locally <s>and globally</s> the <a href="{{ '/quality-of-life/' | relative_url }}">Quality of Life</a>.</p>
+      <p>A computer scientist by trade</p>
+      <p>Aiming to be someone who uses technology to improve locally <s>and globally</s> the <a href="{{ '/quality-of-life/' | relative_url }}">Quality of Life</a>.</p>
       <p class="iam">Learning&hellip;</p>
       <ul class="iam-list">
         <li>Systems Engineering &amp; Cybernetics</li>
@@ -68,7 +68,7 @@ description: "About Senthen Velmurugan"
   <figure class="lion-fig">
   <model-viewer class="lion" src="{{ '/assets/models/lion-capital-lite.glb' | relative_url }}" data-full="{{ '/assets/models/lion-capital.glb' | relative_url }}" alt="The Lion Capital of Ashoka, a 3D scan, turning; click or tap it to load the full scan, then drag it to spin it any way"
     camera-orbit="0deg 90deg 115%" min-camera-orbit="auto auto 0%" max-camera-orbit="auto auto 400%" interaction-prompt="none" shadow-intensity="0" loading="lazy">
-    <span class="lion-hint">Click for the full scan · 9 MB</span>
+    <span class="lion-hint">Click to play · 9 MB</span>
   </model-viewer>
   <figcaption class="tile-caption tile-serif">Lion Capital</figcaption>
   </figure>

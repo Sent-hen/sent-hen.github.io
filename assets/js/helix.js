@@ -179,7 +179,8 @@
     return out;
   }
 
-  function draw(t) {
+  function draw(t, real) {   // t: the page's clock, which can stand still; real: one that never does
+    if (real === undefined) real = t;
     var box = canvas.getBoundingClientRect(), w = box.width, h = box.height, dpr = window.devicePixelRatio || 1;
     var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
@@ -308,7 +309,7 @@
       var h1 = Math.sin(q * 91.17) * 43758.5453; h1 -= Math.floor(h1);
       var h2 = Math.sin(q * 27.31 + 4.1) * 24634.6345; h2 -= Math.floor(h2);
       var h3 = Math.sin(q * 63.71 + 1.3) * 12345.6789; h3 -= Math.floor(h3);
-      var uq = (t / (POUR * 0.8) + q / SAND) % 1;
+      var uq = (real / (POUR * 0.8) + q / SAND) % 1;   // the sand never stops pouring, even while time stands still
       var sx = cx + (h3 - 0.5) * 3, sy = (h - 2) * uq + 1;                    // on the line, falling
       var edge = Math.min(1, uq * 10, (1 - uq) * 10), x1 = sx, y1 = sy, a1 = edge;
       if (h1 >= STAY) {
@@ -348,7 +349,7 @@
   var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function frame(now) {
     if (!running) return;
-    draw((window.pageTime ? pageTime.now(now) : now) / 1000);   // the page's clock, which can stand still
+    draw((window.pageTime ? pageTime.now(now) : now) / 1000, now / 1000);   // the page's clock, which can stand still, and the sand's, which never does
     requestAnimationFrame(frame);
   }
   function apply() {

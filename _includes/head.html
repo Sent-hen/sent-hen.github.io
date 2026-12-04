@@ -8,15 +8,16 @@
   <script>
     // The switch is Pac-Man, and every click is one step of his count, k, remembered in localStorage (pac-k). Five places
     // go round: he faces up, right, down, left, then he shuts his mouth, a circle, and time stands still: every moving
-    // thing on the page stops where it is, until the next click carries it on from there. The theme goes round in pairs, two steps green, two red, over all of it, so with five places it falls
-    // differently each time round: k / 2, rounded down, even is green, odd is red. A first visit starts at 12: the page,
+    // thing on the page stops where it is, until the next click carries it on from there. The theme alternates every step, green, red, green, red, over all of it, so with five places the
+    // still moment is always the opposite of the step before, and each round the colors fall the other way: k even is
+    // green, odd is red. A first visit starts at 12: the page,
     // with him facing down, green. After that he is where he was left, on every page. Set here, before the page paints;
     // footer.html counts on from it. Red, or a reduced-motion setting, adds `still`.
     (function () {
       var root = document.documentElement, k;
       try { k = parseInt(localStorage.getItem('pac-k'), 10); } catch (e) {}
       if (!(k >= 0)) k = 12;                                             // first visit: facing down, green
-      var dark = Math.floor(k / 2) % 2 === 1;
+      var dark = k % 2 === 1;
       root.setAttribute('data-pac', k);
       root.style.setProperty('--pac', k - Math.floor(k / 5));            // quarter turns, clockwise, from up
       root.setAttribute('data-theme', dark ? 'dark' : 'light');

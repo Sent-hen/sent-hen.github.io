@@ -12,7 +12,6 @@
   });
   function tick() {
     var now = Date.now();
-    if (window.pageTime && pageTime.stopped()) { setTimeout(tick, 1000 - now % 1000 + 5); return; }   // time stands still
     for (var i = 0; i < els.length; i++) {
       var zone = els[i].getAttribute('data-zone'), d = new Date(now + (zone === 'TAI' ? TAI_UTC * 1000 : 0)), p = {};
       fmt.formatToParts(d).forEach(function (part) { p[part.type] = part.value; });
