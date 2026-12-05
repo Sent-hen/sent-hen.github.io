@@ -14,18 +14,17 @@
     var btn = document.getElementById('theme-toggle');
     function isDark() { return root.getAttribute('data-theme') === 'dark'; }
     function sync() { btn.setAttribute('aria-checked', isDark() ? 'true' : 'false'); }
-    // Each click is a step of his count, k (see head.html): up, right, down, left, then time standing still, and round
-    // again, always turning clockwise; the theme alternating every step, so the still moment is always the
-    // opposite of the step before. Standing
-    // still, he is a circle, and everything that moves on the page holds where it was when he was clicked.
-    var k = parseInt(root.getAttribute('data-pac'), 10) || 12;
+    // Each click is a step of his count, k (see head.html): up, down, then time standing still, and round again, always
+    // turning clockwise; the theme alternating every step. Standing still, his mouth is shut, a circle, and
+    // everything that moves on the page holds where it was when he was clicked.
+    var k = parseInt(root.getAttribute('data-pac'), 10) || 4;
     requestAnimationFrame(function () { btn.classList.add('turning'); });   // no turn on load, only on clicks
     btn.addEventListener('click', function () {
       k += 1;
       try { localStorage.setItem('pac-k', String(k)); } catch (e) {}
-      root.style.setProperty('--pac', k - Math.floor(k / 5));
+      root.style.setProperty('--pac', 2 * (k - Math.floor(k / 3)));   // up, down: half a turn each; out of the pause, none
       root.setAttribute('data-pac', k);
-      var still = k % 5 === 4;
+      var still = k % 3 === 2;
       root.classList.toggle('stopped', still);
       if (window.pageTime) { if (still) pageTime.stop(); else pageTime.go(); }
       var next = k % 2 ? 'dark' : 'light';
@@ -35,6 +34,15 @@
       var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       root.classList.toggle('still', next === 'dark' || calm);
       sync();
+    });
+    // The space bar turns him too, anywhere on the page, except while typing, or when a button or link has the focus
+    // (then the space bar is theirs: on Pac-Man himself it already clicks him).
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(tag) || (t.closest && t.closest('model-viewer')))) return;
+      e.preventDefault();   // turn him, not scroll the page
+      btn.click();
     });
     sync();
   })();
